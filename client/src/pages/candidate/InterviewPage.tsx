@@ -72,7 +72,7 @@ export function InterviewPage() {
         await logCameraEvent(session.sessionId, { type: cameraEventType, startedAt: now, endedAt: now });
       }
       await terminateSession(session.sessionId, reason);
-      navigate('/terminated', { replace: true });
+      navigate('/terminated', { replace: true, state: { terminated: true } });
       if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
       clear();
     },
@@ -196,7 +196,7 @@ export function InterviewPage() {
         });
         if (result.isComplete) {
           leavingRef.current = true;
-          navigate('/complete', { replace: true });
+          navigate('/complete', { replace: true, state: { completed: true } });
           if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
           clear();
         } else {

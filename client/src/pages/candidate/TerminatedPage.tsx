@@ -1,6 +1,18 @@
+import { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { PageShell } from '../../components/PageShell.js';
 
 export function TerminatedPage() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const reachedNaturally = (location.state as { terminated?: boolean } | null)?.terminated === true;
+
+  useEffect(() => {
+    if (!reachedNaturally) navigate('/', { replace: true });
+  }, [reachedNaturally, navigate]);
+
+  if (!reachedNaturally) return null;
+
   return (
     <PageShell title="Test Ended" subtitle="This test session was ended early.">
       <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-4 text-sm text-red-800">
