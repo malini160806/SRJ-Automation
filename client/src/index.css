@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+
+  /* Brand palette, drawn from the SRJ Automation logo (gear/droplet blues + gold wordmark) */
+  --brand-950: #081b3f;
+  --brand-900: #0d2a5c;
+  --brand-800: #123a7a;
+  --brand-700: #184c9e;
+  --brand-600: #2166c4;
+  --brand-500: #2f8fe0;
+  --brand-400: #5fb3ee;
+  --brand-300: #9ad3f5;
+  --brand-100: #e4f2fd;
+  --brand-gold: #8a7220;
+  --brand-gold-light: #b89a3a;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(ellipse 1200px 600px at 10% -10%, var(--brand-100) 0%, transparent 55%),
+    radial-gradient(ellipse 1000px 700px at 110% 10%, #eef3fb 0%, transparent 50%),
+    #f4f7fb;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+}
+
+/* Prevent text selection during the interview to discourage casual copy attempts. */
+.interview-no-select {
+  user-select: none;
+}
+
+@layer components {
+  .form-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition
+      placeholder:text-slate-400
+      focus:outline-none focus:ring-4 focus:ring-[var(--brand-500)]/15 focus:border-[var(--brand-500)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white
+      shadow-md shadow-[var(--brand-700)]/20 transition-all duration-150
+      hover:shadow-lg hover:shadow-[var(--brand-700)]/30 hover:-translate-y-0.5
+      active:translate-y-0 active:shadow-sm
+      disabled:opacity-50 disabled:pointer-events-none disabled:translate-y-0;
+    background-image: linear-gradient(135deg, var(--brand-600), var(--brand-800));
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5
+      text-sm font-semibold text-slate-700 shadow-sm transition-all duration-150
+      hover:border-[var(--brand-300)] hover:bg-[var(--brand-100)]/60 hover:text-[var(--brand-800)]
+      disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-slate-200/70 bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(13,42,92,0.18)] backdrop-blur-sm;
+  }
+
+  .brand-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em];
+    color: var(--brand-700);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
