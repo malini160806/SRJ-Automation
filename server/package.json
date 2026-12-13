@@ -26,7 +26,8 @@
     "set-default-interview": "tsx scripts/set-default-interview.ts",
     "seed:cnc-partb": "tsx scripts/seed-cnc-partb.ts",
     "set-mcq-duration": "tsx scripts/set-mcq-duration.ts",
-    "remove-other-departments": "tsx scripts/remove-other-departments.ts"
+    "remove-other-departments": "tsx scripts/remove-other-departments.ts",
+    "clear-admin-data": "tsx scripts/clear-admin-data.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
