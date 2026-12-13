@@ -21,7 +21,7 @@ export function PageShell({
           <div className="mt-7">{children}</div>
         </div>
         <p className="mt-6 text-center text-xs text-slate-400">
-          Secured &amp; monitored by SRJ Automation Interview Platform
+          Secured &amp; monitored by SRJ Automation Test Platform
         </p>
       </div>
     </div>

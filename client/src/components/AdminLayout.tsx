@@ -18,7 +18,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
               <img src="/logo.png" alt="SRJ Automation" className="h-5 object-contain" />
             </span>
             <span className="h-5 w-px bg-white/20" />
-            <span className="text-sm font-semibold text-white/90 tracking-wide">Interview Admin</span>
+            <span className="text-sm font-semibold text-white/90 tracking-wide">Test Admin</span>
           </Link>
           <div className="flex items-center gap-4 text-sm">
             {admin && (

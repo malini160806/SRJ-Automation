@@ -212,7 +212,7 @@ function describeCamera(type: string): string {
     multiple_faces: 'Multiple faces detected',
     out_of_frame: 'Moved out of camera frame',
     face_resumed: 'Face detection resumed',
-    phone_detected: 'Restricted object (phone) detected — interview ended',
+    phone_detected: 'Restricted object (phone) detected — test ended',
   };
   return labels[type] ?? type;
 }

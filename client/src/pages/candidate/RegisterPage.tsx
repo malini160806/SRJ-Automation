@@ -85,10 +85,10 @@ export function RegisterPage() {
               Candidate Portal
             </span>
             <h1 className="text-[1.65rem] sm:text-3xl font-bold text-slate-900 leading-tight">
-              Welcome to Your Interview
+              Welcome to Your Test
             </h1>
             <p className="mt-2 text-sm text-slate-500">
-              Complete your details to begin your interview journey.
+              Complete your details to begin your test journey.
             </p>
 
             {error && (

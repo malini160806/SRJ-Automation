@@ -27,7 +27,7 @@ export function AdminLoginPage() {
   };
 
   return (
-    <PageShell title="Admin Login" subtitle="Sign in to access the interview dashboard.">
+    <PageShell title="Admin Login" subtitle="Sign in to access the test dashboard.">
       {error && (
         <div className="mb-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3">
           {error}
@@ -42,7 +42,7 @@ export function AdminLoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="form-input"
-            placeholder="admin@interview.local"
+            placeholder="admin@test.local"
           />
         </label>
         <label className="block">

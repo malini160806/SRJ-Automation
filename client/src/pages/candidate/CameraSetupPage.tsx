@@ -35,7 +35,7 @@ export function CameraSetupPage() {
       const enteredFullscreen = await enter();
       if (!enteredFullscreen) {
         setStartError(
-          'Your browser blocked fullscreen mode. Please click the button again to start the interview in fullscreen.',
+          'Your browser blocked fullscreen mode. Please click the button again to start the test in fullscreen.',
         );
         return;
       }
@@ -43,7 +43,7 @@ export function CameraSetupPage() {
       setSession(session);
       navigate('/interview');
     } catch (err) {
-      setStartError(getApiErrorMessage(err, 'Could not start the interview. Please try again.'));
+      setStartError(getApiErrorMessage(err, 'Could not start the test. Please try again.'));
     } finally {
       setStarting(false);
     }
@@ -114,7 +114,7 @@ export function CameraSetupPage() {
         onClick={handleStart}
         className="w-full mt-5 btn-primary py-3"
       >
-        {starting ? 'Starting...' : 'Enter Fullscreen & Start Interview'}
+        {starting ? 'Starting...' : 'Enter Fullscreen & Start Test'}
       </button>
     </PageShell>
   );

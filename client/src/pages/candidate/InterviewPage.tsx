@@ -86,7 +86,7 @@ export function InterviewPage() {
   // treat it the same as leaving fullscreen mid-interview.
   useEffect(() => {
     if (!document.fullscreenElement) {
-      handleTermination('Fullscreen mode was not active when the interview began.');
+      handleTermination('Fullscreen mode was not active when the test began.');
     }
   }, [handleTermination]);
 
@@ -101,12 +101,12 @@ export function InterviewPage() {
     const onVisibility = () => {
       if (leavingRef.current) return;
       if (document.hidden) {
-        handleTermination('Candidate switched away from the interview tab or opened another tab/window.');
+        handleTermination('Candidate switched away from the test tab or opened another tab/window.');
       }
     };
     const onBlur = () => {
       if (leavingRef.current) return;
-      handleTermination('The interview window lost focus (another tab, window, or application was opened).');
+      handleTermination('The test window lost focus (another tab, window, or application was opened).');
     };
     const onFullscreenChange = () => {
       if (leavingRef.current) return;
@@ -132,9 +132,9 @@ export function InterviewPage() {
   }, []);
 
   const ACTIVITY_WARNING_MESSAGES: Partial<Record<ActivityType, string>> = {
-    copy_attempt: 'Copying is strictly disabled during the interview.',
-    paste_attempt: 'Pasting is strictly disabled during the interview.',
-    right_click: 'Right-click is disabled during the interview.',
+    copy_attempt: 'Copying is strictly disabled during the test.',
+    paste_attempt: 'Pasting is strictly disabled during the test.',
+    right_click: 'Right-click is disabled during the test.',
   };
 
   const handleActivity = useCallback(
@@ -240,7 +240,7 @@ export function InterviewPage() {
     <div className="min-h-screen interview-no-select">
       <WarningBanner message={transientWarning ?? (cameraWarning ? describeCameraWarning(cameraWarning) : null)} />
 
-      {/* Overall interview progress */}
+      {/* Overall test progress */}
       <div className="h-1 bg-slate-200">
         <div
           className="h-full transition-all duration-500"
@@ -264,10 +264,10 @@ export function InterviewPage() {
         <div className="relative card-surface p-8 animate-fade-up">
           {(terminating || cameraLocked) && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-2xl bg-white/95 backdrop-blur-sm px-8 text-center">
-              <p className="font-semibold text-red-700 mb-1">{terminating ? 'Ending interview' : 'Quiz locked'}</p>
+              <p className="font-semibold text-red-700 mb-1">{terminating ? 'Ending test' : 'Quiz locked'}</p>
               <p className="text-sm text-slate-600 max-w-sm">
                 {terminating
-                  ? 'A serious violation was detected. Your interview is being ended now.'
+                  ? 'A serious violation was detected. Your test is being ended now.'
                   : cameraWarning
                     ? describeCameraWarning(cameraWarning)
                     : null}
@@ -346,7 +346,7 @@ export function InterviewPage() {
             <textarea
               value={answerText}
               disabled={inputsDisabled}
-              onChange={(e) => setAnswerText(e.target.value)}
+              onChange={(e) => setAnswerText(e.target.value.toUpperCase())}
               rows={8}
               placeholder="Type your answer here..."
               className="form-input font-mono text-[13px] leading-relaxed disabled:bg-slate-50"

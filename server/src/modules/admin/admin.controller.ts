@@ -6,7 +6,7 @@ import { AdminService } from './admin.service.js';
 import { ListCandidatesQueryDto } from './dto/list-candidates-query.dto.js';
 
 const EXPORT_COLUMNS: Array<{ header: string; key: string }> = [
-  { header: 'Interview ID', key: 'interviewId' },
+  { header: 'Test ID', key: 'interviewId' },
   { header: 'Full Name', key: 'fullName' },
   { header: 'Registration Number', key: 'registrationNumber' },
   { header: 'Mobile Number', key: 'mobileNumber' },

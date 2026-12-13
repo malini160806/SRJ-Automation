@@ -14,14 +14,14 @@ export class InterviewsService {
   async getActiveInterviewForDepartment(department: string) {
     const interview = await resolveInterviewForDepartment(this.interviewModel, department);
     if (!interview) {
-      throw new NotFoundException('No interviews are configured yet. Please contact the administrator.');
+      throw new NotFoundException('No tests are configured yet. Please contact the administrator.');
     }
     const questions = await this.questionModel
       .find({ interviewId: interview._id })
       .sort({ orderIndex: 1 });
 
     if (questions.length === 0) {
-      throw new NotFoundException(`Interview for "${department}" has no questions configured.`);
+      throw new NotFoundException(`Test for "${department}" has no questions configured.`);
     }
 
     return { interview, questions };

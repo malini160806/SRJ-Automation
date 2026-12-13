@@ -15,22 +15,22 @@ export function InstructionsPage() {
   if (!registration) return null;
 
   return (
-    <PageShell title="Interview Instructions" subtitle="Please read carefully before proceeding." wide>
+    <PageShell title="Test Instructions" subtitle="Please read carefully before proceeding." wide>
       <div className="space-y-5 text-sm text-slate-700">
         <section>
-          <h2 className="font-semibold text-slate-900 mb-1">How the interview works</h2>
+          <h2 className="font-semibold text-slate-900 mb-1">How the test works</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li>Questions are shown one at a time, each with its own countdown timer.</li>
             <li>Your answer is saved automatically when you submit or when time runs out.</li>
             <li>Once you move to the next question, you cannot go back to a previous one.</li>
-            <li>The interview submits automatically after the last question.</li>
+            <li>The test submits automatically after the last question.</li>
           </ul>
         </section>
 
         <section>
           <h2 className="font-semibold text-slate-900 mb-1">Browser activity monitoring</h2>
           <p>
-            During the interview we record certain browser activity: switching tabs or applications,
+            During the test we record certain browser activity: switching tabs or applications,
             opening a new tab or window, minimizing the window, exiting fullscreen or resizing/splitting
             the screen, copy/paste attempts, right-clicks, and window focus changes. Each detected event is
             timestamped and stored in your activity log, which is visible to administrators.
@@ -38,15 +38,15 @@ export function InstructionsPage() {
           <p className="mt-2">
             <strong>
               Opening a new tab or window, switching tabs/apps, or leaving fullscreen (including splitting
-              or resizing the screen) ends the interview immediately.
+              or resizing the screen) ends the test immediately.
             </strong>{' '}
-            There is no warning or second chance — the first time any of this happens, your interview is
+            There is no warning or second chance — the first time any of this happens, your test is
             submitted as-is and marked as ended early. Copy and paste are strictly disabled throughout the
-            interview.
+            test.
           </p>
           <p className="mt-2 text-slate-500 italic">
             Limitation: a browser page cannot literally prevent you from opening another tab or window at
-            the operating-system level — it can only detect that you left and end the interview as above.
+            the operating-system level — it can only detect that you left and end the test as above.
             It also cannot see a second physical device.
           </p>
         </section>
@@ -54,7 +54,7 @@ export function InstructionsPage() {
         <section>
           <h2 className="font-semibold text-slate-900 mb-1">Camera monitoring</h2>
           <p>
-            Camera access is required. While the interview is active, your video is analyzed locally in
+            Camera access is required. While the test is active, your video is analyzed locally in
             your browser to check that your face is visible, centered, and that only one person is
             present. We do not upload or store continuous video — only short incident summaries (type,
             time, duration) are saved when something unusual is detected, such as no face visible,
@@ -63,7 +63,7 @@ export function InstructionsPage() {
             when monitoring is active.
           </p>
           <p className="mt-2 text-slate-500 italic">
-            If a phone or similar restricted object is detected in the camera frame, the interview will be
+            If a phone or similar restricted object is detected in the camera frame, the test will be
             ended immediately and the incident reported to the administrator.
           </p>
         </section>
@@ -71,9 +71,9 @@ export function InstructionsPage() {
         <section>
           <h2 className="font-semibold text-slate-900 mb-1">Fullscreen requirement</h2>
           <p>
-            The interview must be taken in fullscreen mode on a single screen for its entire duration.
+            The test must be taken in fullscreen mode on a single screen for its entire duration.
             Exiting fullscreen for any reason — including window snapping/split screen — ends the
-            interview immediately, as described above.
+            test immediately, as described above.
           </p>
         </section>
       </div>
@@ -87,7 +87,7 @@ export function InstructionsPage() {
         />
         <span className="text-sm text-slate-700">
           I understand and consent to browser activity monitoring and local camera-based focus detection
-          during this interview.
+          during this test.
         </span>
       </label>
 

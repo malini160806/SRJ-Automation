@@ -86,7 +86,7 @@ export async function generateAnswerSheetPdf(detail: AdminCandidateDetailRespons
 
   doc.setFontSize(18);
   doc.setFont('helvetica', 'bold');
-  doc.text('Candidate Interview Answer Sheet', MARGIN, y);
+  doc.text('Candidate Test Answer Sheet', MARGIN, y);
   y += 10;
 
   heading('Candidate Information');
@@ -96,12 +96,12 @@ export async function generateAnswerSheetPdf(detail: AdminCandidateDetailRespons
   field('Mobile Number', detail.candidate.mobileNumber);
   field('Email ID', detail.candidate.email);
   field('Department', detail.candidate.department);
-  field('Interview ID', detail.candidate.interviewId);
+  field('Test ID', detail.candidate.interviewId);
   y += 4;
 
-  heading('Interview Summary');
+  heading('Test Summary');
   y += 3;
-  field('Interview Title', detail.session?.interviewTitle ?? '-');
+  field('Test Title', detail.session?.interviewTitle ?? '-');
   field('Status', detail.session?.status ?? 'not_started');
   field('Started At', formatDate(detail.session?.startedAt));
   field('Completed At', formatDate(detail.session?.completedAt));
@@ -110,7 +110,7 @@ export async function generateAnswerSheetPdf(detail: AdminCandidateDetailRespons
   }
   y += 4;
 
-  heading('Interview Answers');
+  heading('Test Answers');
   y += 3;
   if (detail.answers.length === 0) {
     paragraph('No answers submitted.');

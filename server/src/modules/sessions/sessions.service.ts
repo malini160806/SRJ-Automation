@@ -60,12 +60,12 @@ export class SessionsService {
   async startSession(dto: StartSessionDto) {
     const candidate = await this.candidateModel.findOne({ interviewId: dto.interviewId.trim() });
     if (!candidate) {
-      throw new NotFoundException('No candidate found for this Interview ID.');
+      throw new NotFoundException('No candidate found for this Test ID.');
     }
 
     const interview = await resolveInterviewForDepartment(this.interviewModel, candidate.department);
     if (!interview) {
-      throw new NotFoundException('No interviews are configured yet. Please contact the administrator.');
+      throw new NotFoundException('No tests are configured yet. Please contact the administrator.');
     }
 
     // Independent reads — run concurrently instead of paying for two
@@ -75,17 +75,17 @@ export class SessionsService {
       this.sessionModel.findOne({ candidateId: candidate._id }),
     ]);
     if (questions.length === 0) {
-      throw new NotFoundException('This interview has no questions configured.');
+      throw new NotFoundException('This test has no questions configured.');
     }
 
     let session = existingSession;
 
     if (session && session.status === SessionStatus.COMPLETED) {
-      throw new ForbiddenException('This interview has already been completed and cannot be retaken.');
+      throw new ForbiddenException('This test has already been completed and cannot be retaken.');
     }
     if (session && session.status === SessionStatus.TERMINATED) {
       throw new ForbiddenException(
-        'This interview was ended early due to a policy violation and cannot be retaken.',
+        'This test was ended early due to a policy violation and cannot be retaken.',
       );
     }
 
@@ -161,7 +161,7 @@ export class SessionsService {
     }
     const session = await this.sessionModel.findById(sessionId);
     if (!session) {
-      throw new NotFoundException('Interview session not found.');
+      throw new NotFoundException('Test session not found.');
     }
     return session;
   }
@@ -173,7 +173,7 @@ export class SessionsService {
       return { isComplete: true, nextQuestionIndex: session.currentQuestionIndex };
     }
     if (session.status !== SessionStatus.IN_PROGRESS) {
-      throw new BadRequestException('Interview session has not been started.');
+      throw new BadRequestException('Test session has not been started.');
     }
 
     // Only the one question the candidate is currently on, not the whole set —

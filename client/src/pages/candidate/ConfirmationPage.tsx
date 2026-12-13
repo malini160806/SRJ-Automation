@@ -14,9 +14,9 @@ export function ConfirmationPage() {
   if (!registration) return null;
 
   return (
-    <PageShell title="Registration Confirmed" subtitle="Please save your Interview ID for your records.">
+    <PageShell title="Registration Confirmed" subtitle="Please save your Test ID for your records.">
       <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-4 mb-6">
-        <p className="text-sm text-emerald-800">Your Interview ID</p>
+        <p className="text-sm text-emerald-800">Your Test ID</p>
         <p className="text-2xl font-mono font-semibold text-emerald-900 mt-1">{registration.interviewId}</p>
       </div>
 

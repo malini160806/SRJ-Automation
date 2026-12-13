@@ -17,6 +17,8 @@ import {
   CameraMonitoringLogSchema,
   Admin,
   AdminSchema,
+  Counter,
+  CounterSchema,
 } from '../schemas/index.js';
 
 const models = MongooseModule.forFeature([
@@ -28,6 +30,7 @@ const models = MongooseModule.forFeature([
   { name: ActivityLog.name, schema: ActivityLogSchema },
   { name: CameraMonitoringLog.name, schema: CameraMonitoringLogSchema },
   { name: Admin.name, schema: AdminSchema },
+  { name: Counter.name, schema: CounterSchema },
 ]);
 
 @Module({

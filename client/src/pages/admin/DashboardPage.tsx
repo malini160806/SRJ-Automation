@@ -53,7 +53,7 @@ export function AdminDashboardPage() {
     <AdminLayout>
       <div className="mb-7 animate-fade-up">
         <h1 className="text-2xl font-bold text-slate-900">Candidates Overview</h1>
-        <p className="text-sm text-slate-500 mt-1">Monitor interview progress, violations, and outcomes in real time.</p>
+        <p className="text-sm text-slate-500 mt-1">Monitor test progress, violations, and outcomes in real time.</p>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-6 animate-fade-up">
@@ -131,7 +131,7 @@ export function AdminDashboardPage() {
               <th className="px-4 py-3 font-semibold">Candidate</th>
               <th className="px-4 py-3 font-semibold">Registration #</th>
               <th className="px-4 py-3 font-semibold">Department</th>
-              <th className="px-4 py-3 font-semibold">Interview ID</th>
+              <th className="px-4 py-3 font-semibold">Test ID</th>
               <th className="px-4 py-3 font-semibold">Status</th>
               <th className="px-4 py-3 font-semibold">Violations</th>
               <th className="px-4 py-3" />
